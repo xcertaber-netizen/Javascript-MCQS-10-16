@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Character Type Checker</title>
+</head>
+<body>
+
+    <h2>Character Type Checker</h2>
+    <input type="text" id="userInput" maxlength="1" placeholder="Enter a character">
+    <button onclick="checkCharacter()">Check</button>
+    <p id="result"></p>
+
+    <script>
+        function checkCharacter() {
+            const char = document.getElementById("userInput").value;
+            const resultElement = document.getElementById("result");
+
+            if (char.length === 0) {
+                resultElement.innerHTML = "Please enter a character.";
+                return;
+            }
+
+            const ascii = char.charCodeAt(0);
+
+            if (ascii >= 48 && ascii <= 57) {
+                resultElement.innerHTML = "The input is a <b>Number</b>.";
+            } else if (ascii >= 65 && ascii <= 90) {
+                resultElement.innerHTML = "The input is an <b>Uppercase Letter</b>.";
+            } else if (ascii >= 97 && ascii <= 122) {
+                resultElement.innerHTML = "The input is a <b>Lowercase Letter</b>.";
+            } else {
+                resultElement.innerHTML = "The input is a special character or symbol.";
+            }
+        }
+    </script>
+
+</body>
+</html>

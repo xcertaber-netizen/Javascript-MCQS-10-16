@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fixed Greeting Logic</title>
+</head>
+<body>
+
+    <h2>6. Fixed Greeting Statement</h2>
+    <p id="displayGreeting"></p>
+
+    <script>
+        // The original code was missing closing braces for 'if' 
+        // and opening braces for 'else'. Here is the fixed version:
+        var greeting;
+        var hour = 13;
+
+        if (hour < 18) {
+            greeting = "Good day";
+        } else {
+            greeting = "Good evening";
+        }
+
+        // Displaying the result on the page
+        document.getElementById('displayGreeting').innerText = greeting;
+    </script>
+
+</body>
+</html>

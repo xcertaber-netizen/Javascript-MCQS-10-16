@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 7: 24-Hour Clock</title>
+</head>
+<body>
+
+    <h2>Time Greeting Program</h2>
+    <input type="number" id="timeInput" placeholder="Enter time (e.g., 1900)">
+    <button onclick="checkTime()">Check Time</button>
+    <p id="timeResult"></p>
+
+    <script>
+        function checkTime() {
+            // Takes time as input from user in 24 hours clock format
+            var time = parseInt(document.getElementById('timeInput').value);
+            var result = document.getElementById('timeResult');
+
+            // Implement the cases using if, else & else if statements
+            if (time >= 0000 && time < 1200) {
+                result.innerText = "Good Morning";
+            } else if (time >= 1200 && time < 1700) {
+                result.innerText = "Good Afternoon";
+            } else if (time >= 1700 && time < 2100) {
+                result.innerText = "Good Evening";
+            } else if (time >= 2100 && time <= 2359) {
+                result.innerText = "Good Night";
+            } else {
+                result.innerText = "Invalid input. Please enter time between 0000 and 2359.";
+            }
+        }
+    </script>
+
+</body>
+</html>

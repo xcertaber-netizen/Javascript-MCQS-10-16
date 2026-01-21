@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Programming Tasks</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        input { margin: 5px 0; display: block; padding: 5px; }
+        button { cursor: pointer; padding: 5px 15px; margin-top: 5px; }
+        .result { font-weight: bold; color: blue; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <section>
+        <h3>3. Number Status Checker</h3>
+        <input type="number" id="numInput" placeholder="Enter a number">
+        <button onclick="checkStatus()">Check Status</button>
+        <div id="statusResult" class="result"></div>
+    </section>
+
+    <section>
+        <h3>4. Vowel Checker (Returns true/false)</h3>
+        <input type="text" id="charInput" maxlength="1" placeholder="Enter a character">
+        <button onclick="checkVowel()">Is it a Vowel?</button>
+        <div id="vowelResult" class="result"></div>
+    </section>
+
+    <section>
+        <h3>5. Password Validator</h3>
+        <input type="password" id="passInput" placeholder="Enter your password">
+        <button onclick="validatePassword()">Validate Password</button>
+        <div id="passResult" class="result"></div>
+    </section>
+
+    <script>
+        // Task 3 Logic
+        function checkStatus() {
+            const num = parseFloat(document.getElementById('numInput').value);
+            const display = document.getElementById('statusResult');
+            
+            if (isNaN(num)) {
+                display.innerText = "Please enter a valid number.";
+            } else if (num > 0) {
+                display.innerText = "The number is positive.";
+            } else if (num < 0) {
+                display.innerText = "The number is negative.";
+            } else {
+                display.innerText = "The number is zero.";
+            }
+        }
+
+        // Task 4 Logic
+        function checkVowel() {
+            const char = document.getElementById('charInput').value.toLowerCase();
+            const display = document.getElementById('vowelResult');
+            const vowels = ['a', 'e', 'i', 'o', 'u'];
+
+            if (char.length !== 1) {
+                display.innerText = "Please enter one character.";
+            } else {
+                // Returns true if vowel, false otherwise
+                display.innerText = vowels.includes(char);
+            }
+        }
+
+        // Task 5 Logic
+        const correctPassword = "MySecurePassword123"; // a. Store correct password in a variable
+
+        function validatePassword() {
+            const userPassword = document.getElementById('passInput').value; // b. Asks user to enter password
+            const display = document.getElementById('passResult');
+
+            // c. i. Check if user has entered password
+            if (!userPassword) {
+                display.innerText = "Please enter your password";
+            } 
+            // c. ii. Check if both passwords are same
+            else if (userPassword === correctPassword) {
+                display.innerText = "Correct! The password you entered matches the original password";
+            } else {
+                display.innerText = "Incorrect password";
+            }
+        }
+    </script>
+
+</body>
+</html>

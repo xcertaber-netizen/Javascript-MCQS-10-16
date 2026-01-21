@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Array</title>
+</head>
+<body>
+
+    <h2>Student Names Array</h2>
+    <input type="text" id="nameInput" placeholder="Enter student name">
+    <button onclick="addStudent()">Add to Array</button>
+    
+    <p>Current Array Content: <span id="displayArray">[]</span></p>
+
+    <script>
+        // 1. Declare an empty array using JS literal notation
+        var studentNames = [];
+
+        function addStudent() {
+            var name = document.getElementById('nameInput').value;
+            
+            if (name) {
+                // Adding the name to the array
+                studentNames.push(name);
+                
+                // Displaying the updated array
+                document.getElementById('displayArray').innerText = JSON.stringify(studentNames);
+                
+                // Clear input
+                document.getElementById('nameInput').value = "";
+            }
+        }
+    </script>
+
+</body>
+</html>
